@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Promotion Feedback — Mohan Raj Rajamanickam</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: #0d1117;
+      color: #e6edf3;
+      min-height: 100vh;
+      padding: 32px 16px 80px;
+      line-height: 1.6;
+    }
+    a { color: #58a6ff; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .page-header { max-width: 860px; margin: 0 auto 36px; }
+    .breadcrumb { font-size: 13px; color: #8b949e; margin-bottom: 10px; }
+    .page-title { font-size: 28px; font-weight: 700; color: #f0f6fc; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .badge-lmts { font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 20px; background: #21262d; color: #8b949e; border: 1px solid #30363d; white-space: nowrap; }
+    .badge-pmts { font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 20px; background: #1f6feb; color: #fff; white-space: nowrap; }
+    .arrow { color: #58a6ff; font-size: 18px; }
+    .page-meta { margin-top: 10px; font-size: 13px; color: #8b949e; display: flex; gap: 20px; flex-wrap: wrap; }
+
+    .container { max-width: 860px; margin: 0 auto; }
+
+    /* Summary cards */
+    .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 32px; }
+    .stat-card { background: #161b22; border: 1px solid #30363d; border-radius: 10px; padding: 16px 18px; text-align: center; }
+    .stat-card .value { font-size: 28px; font-weight: 700; color: #58a6ff; }
+    .stat-card .label { font-size: 12px; color: #8b949e; margin-top: 4px; }
+    .stat-card.highlight .value { color: #3fb950; }
+
+    /* Sections */
+    .section { margin-bottom: 32px; }
+    .section-title {
+      font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+      color: #8b949e; margin-bottom: 14px; padding-bottom: 8px;
+      border-bottom: 1px solid #21262d; display: flex; align-items: center; gap: 8px;
+    }
+    .section-title .num { background: #1f6feb; color: #fff; font-size: 11px; font-weight: 700; width: 20px; height: 20px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+
+    /* Accomplishment cards */
+    .accomp-card { background: #161b22; border: 1px solid #30363d; border-radius: 10px; padding: 20px 22px; margin-bottom: 12px; }
+    .accomp-card:hover { border-color: #58a6ff44; }
+    .accomp-title { font-size: 15px; font-weight: 700; color: #f0f6fc; margin-bottom: 10px; display: flex; align-items: flex-start; gap: 10px; }
+    .accomp-num { background: #1f6feb22; color: #58a6ff; border: 1px solid #1f6feb55; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 12px; white-space: nowrap; flex-shrink: 0; margin-top: 2px; }
+    .accomp-body { font-size: 14px; color: #c9d1d9; margin-bottom: 12px; }
+    .accomp-body p + p { margin-top: 8px; }
+    strong { color: #e6edf3; }
+
+    .signal-prs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .pr-chip { background: #0d1117; border: 1px solid #30363d; border-radius: 6px; padding: 4px 10px; font-size: 12px; color: #8b949e; }
+    .pr-chip a { color: #58a6ff; }
+    .pr-chip .lines { color: #3fb950; font-weight: 600; }
+
+    /* Tables */
+    .data-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 12px; }
+    .data-table th { text-align: left; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #8b949e; padding: 8px 12px; border-bottom: 1px solid #21262d; }
+    .data-table td { padding: 9px 12px; border-bottom: 1px solid #161b22; }
+    .data-table tr:last-child td { border-bottom: none; }
+    .data-table tr:hover td { background: #161b2288; }
+    .data-table .highlight { color: #58a6ff; font-weight: 600; }
+    .data-table .good { color: #3fb950; font-weight: 600; }
+    .data-table .total-row td { font-weight: 600; border-top: 1px solid #30363d; color: #f0f6fc; }
+
+    /* Epic section */
+    .epic-group { background: #161b22; border: 1px solid #30363d; border-radius: 10px; overflow: hidden; margin-bottom: 10px; }
+    .epic-header { padding: 12px 16px; background: #161b22; display: flex; align-items: center; gap: 10px; cursor: pointer; user-select: none; }
+    .epic-header:hover { background: #1c2129; }
+    .epic-name { font-size: 14px; font-weight: 600; color: #f0f6fc; flex: 1; }
+    .epic-stats { display: flex; gap: 10px; font-size: 12px; }
+    .epic-stat { padding: 2px 8px; border-radius: 12px; font-weight: 600; }
+    .stat-closed { background: #23863622; color: #3fb950; border: 1px solid #23863655; }
+    .stat-pts { background: #1f6feb22; color: #58a6ff; border: 1px solid #1f6feb55; }
+    .stat-open { background: #9e6a0322; color: #d29922; border: 1px solid #9e6a0355; }
+    .epic-chevron { color: #8b949e; transition: transform 0.2s; flex-shrink: 0; }
+    .epic-group.expanded .epic-chevron { transform: rotate(90deg); }
+    .epic-body { display: none; border-top: 1px solid #21262d; }
+    .epic-group.expanded .epic-body { display: block; }
+
+    .wi-status { display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 12px; white-space: nowrap; }
+    .ws-closed  { background: #23863622; color: #3fb950; border: 1px solid #23863655; }
+    .ws-new     { background: #21262d; color: #8b949e; border: 1px solid #30363d; }
+    .ws-inprog  { background: #0d419d22; color: #58a6ff; border: 1px solid #1f6feb55; }
+    .ws-review  { background: #9e6a0322; color: #d29922; border: 1px solid #9e6a0355; }
+    .ws-never   { background: #da363022; color: #f85149; border: 1px solid #da363055; }
+    .ws-dup     { background: #21262d; color: #6e7681; border: 1px solid #30363d; }
+
+    /* Comparison bar */
+    .compare-row { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; font-size: 13px; }
+    .compare-label { width: 160px; color: #8b949e; flex-shrink: 0; }
+    .compare-bars { flex: 1; display: flex; flex-direction: column; gap: 4px; }
+    .bar-row { display: flex; align-items: center; gap: 8px; }
+    .bar-name { width: 60px; font-size: 12px; color: #8b949e; text-align: right; }
+    .bar-track { flex: 1; height: 8px; background: #21262d; border-radius: 4px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 4px; }
+    .bar-mohan { background: #58a6ff; }
+    .bar-team  { background: #30363d; }
+    .bar-val { width: 60px; font-size: 12px; font-weight: 600; }
+    .bar-val.mohan { color: #58a6ff; }
+    .bar-val.team  { color: #8b949e; }
+
+    /* Explore section */
+    .explore-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .explore-item { background: #161b22; border: 1px solid #30363d; border-radius: 8px; padding: 14px 16px; }
+    .explore-item .q { font-size: 13px; font-weight: 600; color: #f0f6fc; margin-bottom: 4px; }
+    .explore-item .hint { font-size: 12px; color: #8b949e; }
+
+    /* Footer */
+    .footer { text-align: center; font-size: 12px; color: #484f58; margin-top: 48px; }
+
+    @media (max-width: 600px) {
+      .stat-grid { grid-template-columns: repeat(2, 1fr); }
+      .page-title { font-size: 22px; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="page-header">
+  <div class="breadcrumb">Agentforce Vibes Team &rsaquo; Promotion Artifacts &rsaquo; mohanraj-r</div>
+  <div class="page-title">
+    Mohan Raj Rajamanickam
+    <span class="badge-lmts">LMTS</span>
+    <span class="arrow">→</span>
+    <span class="badge-pmts">PMTS Candidate</span>
+  </div>
+  <div class="page-meta">
+    <span>📅 Jan 1 – May 21, 2026</span>
+    <span>👤 Prepared by Deepa Iyer</span>
+    <span>🗂 2 repos · 7 epics</span>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- Stats -->
+  <div class="stat-grid">
+    <div class="stat-card highlight"><div class="value">41</div><div class="label">PRs Merged</div></div>
+    <div class="stat-card highlight"><div class="value">60</div><div class="label">PRs Reviewed</div></div>
+    <div class="stat-card"><div class="value">2,729</div><div class="label">Avg PR Size (lines)</div></div>
+    <div class="stat-card"><div class="value">116</div><div class="label">Story Points Closed</div></div>
+    <div class="stat-card"><div class="value">63</div><div class="label">GUS Work Items Closed</div></div>
+    <div class="stat-card"><div class="value">7</div><div class="label">Epics Contributed To</div></div>
+  </div>
+
+  <!-- Accomplishments -->
+  <div class="section">
+    <div class="section-title">Top 5 Accomplishments</div>
+
+    <div class="accomp-card">
+      <div class="accomp-title"><span class="accomp-num">01</span>Architected the AFV v4.0 Platform from the Ground Up</div>
+      <div class="accomp-body">
+        <p>Mohan single-handedly bootstrapped the entire <strong>afv-v4.0</strong> branch — the foundation on which the Agentforce Vibes v4 product is being built. Starting in mid-April, he designed and implemented the monorepo structure, the Feature Contribution pattern (with ADR), ESM migration, VSIX packaging matrix, CI/CD pipeline, native binary staging, and dependency management — all before any other engineer shipped a single PR on the branch.</p>
+        <p>His 16 structural PRs in the first three weeks account for over <strong>70,000 lines of architectural work</strong> and established the patterns every other engineer on the team now follows. Without this foundation, the team's May velocity — 34 PRs merged in 3 weeks — would not have been possible.</p>
+      </div>
+      <div class="signal-prs">
+        <div class="pr-chip"><a href="https://github.com/forcedotcom/salesforcedx-vscode-einstein-gpt/pull/2100" target="_blank">#2100</a> Feature-oriented pkg reorg <span class="lines">16,695 lines</span></div>
+        <div class="pr-chip"><a href="https://github.com/forcedotcom/salesforcedx-vscode-einstein-gpt/pull/2134" target="_blank">#2134</a> Observer pipeline + diagnostics <span class="lines">11,109 lines</span></div>
+        <div class="pr-chip"><a href="https://github.com/forcedotcom/salesforcedx-vscode-einstein-gpt/pull/2120" target="_blank">#2120</a> agentic-dx harness adoption <span class="lines">5,768 lines</span></div>
+        <div class="pr-chip"><a href="https://github.com/forcedotcom/salesforcedx-vscode-einstein-gpt/pull/2083" target="_blank">#2083</a> Spec consolidation + core types <span class="lines">7,565 lines</span></div>
+      </div>
+    </div>
+
+    <div class="accomp-card">
+      <div class="accomp-title"><span class="accomp-num">02</span>Built the Observability and Eval Infrastructure</div>
+      <div class="accomp-body">
+        <p>Mohan designed and implemented the team's full observability stack: the observer pipeline, diagnostics commands, the headless harness + eval replay foundation, and the collapsed observability emit facade. This infrastructure enables the team to debug agent behavior, measure eval accuracy, and replay production traces — foundational to shipping a production-quality AI product.</p>
+        <p>The headless harness alone (<strong>#2154, 10,573 lines</strong>) represents weeks of design work compressed into a single PR, enabling automated eval at a layer that didn't exist before.</p>
+      </div>
+      <div class="signal-prs">
+        <div class="pr-chip"><a href="https://github.com/forcedotcom/salesforcedx-vscode-einstein-gpt/pull/2134" target="_blank">#2134</a> Observer pipeline <span class="lines">11,109 lines</span></div>
+        <div class="pr-chip"><a href="https://github.com/forcedotcom/salesforcedx-vscode-einstein-gpt/pull/2154" target="_blank">#2154</a> Headless harness + eval replay <span class="lines">10,573 lines</span></div>
+        <div class="pr-chip"><a href="https://github.com/forcedotcom/salesforcedx-vscode-einstein-gpt/pull/2152" target="_blank">#2152</a> Collapse observability emit facade <span class="lines">7,013 lines</span></div>
+      </div>
+    </div>
+
+    <div class="accomp-card">
+      <div class="accomp-title"><span class="accomp-num">03</span>Highest Engineering Output on the Team — 5 Consecutive Months</div>
+      <div class="accomp-body">
+        <p>Mohan merged <strong>41 PRs</strong> Jan–May 2026 — the highest on the team. His 41 from 44 opened reflects a <strong>93% merge rate</strong>. Output accelerated each month as complexity increased: from maintenance work on main to full architectural ownership of afv-v4.0.</p>
+      </div>
+      <table class="data-table" style="margin-top:10px">
+        <thead><tr><th>Month</th><th>PRs Merged</th><th>Avg PR Size</th><th>Branch</th></tr></thead>
+        <tbody>
+          <tr><td>Jan</td><td>8</td><td>1,003 lines</td><td>main</td></tr>
+          <tr><td>Feb</td><td>5</td><td>140 lines</td><td>main</td></tr>
+          <tr><td>Mar</td><td>9</td><td>722 lines</td><td>main</td></tr>
+          <tr><td>Apr</td><td>7</td><td class="highlight">6,595 lines</td><td>afv-v4.0 + main</td></tr>
+          <tr><td>May</td><td class="good">12</td><td class="highlight">4,791 lines</td><td>afv-v4.0</td></tr>
+          <tr class="total-row"><td>Total</td><td class="highlight">41</td><td class="highlight">2,729 avg</td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="accomp-card">
+      <div class="accomp-title"><span class="accomp-num">04</span>Cross-Cutting Platform Work That Unblocked the Entire Team</div>
+      <div class="accomp-body">
+        <p>Several contributions were platform investments that directly unblocked other engineers: the MCP zombie process fix resolved persistent CI flakiness; VSIX bundle hardening enabled reliable multi-target packaging; the agentic-dx harness integration gave lahernandezb and jgellin-sf the cross-repo dependency they needed.</p>
+        <p>In sprint 2026.05c, <strong>9 of 31 sprint items</strong> are directly downstream of Mohan's foundational PRs — they cannot be closed without his infrastructure in place. He is the load-bearing engineer on the team's critical path.</p>
+      </div>
+      <div class="signal-prs">
+        <div class="pr-chip"><a href="https://github.com/forcedotcom/salesforcedx-vscode-einstein-gpt/pull/1781" target="_blank">#1781</a> MCP zombie process fix</div>
+        <div class="pr-chip"><a href="https://github.com/forcedotcom/salesforcedx-vscode-einstein-gpt/pull/2127" target="_blank">#2127</a>/<a href="https://github.com/forcedotcom/salesforcedx-vscode-einstein-gpt/pull/2129" target="_blank">#2129</a> VSIX bundle matrix</div>
+        <div class="pr-chip"><a href="https://github.com/forcedotcom/salesforcedx-vscode-einstein-gpt/pull/2120" target="_blank">#2120</a> agentic-dx harness integration</div>
+        <div class="pr-chip"><a href="https://github.com/forcedotcom/salesforcedx-vscode-einstein-gpt/pull/1958" target="_blank">#1958</a> NTC bridge <span class="lines">2,302 lines</span></div>
+      </div>
+    </div>
+
+    <div class="accomp-card">
+      <div class="accomp-title"><span class="accomp-num">05</span>Highest Review Volume — Substantive Technical Engagement</div>
+      <div class="accomp-body">
+        <p>Mohan reviewed <strong>60 PRs</strong> Jan–May — the most of any engineer on the team. His reviews are not rubber-stamps: he engages on architecture, naming, patterns, and edge cases. On complex PRs like <a href="https://github.com/forcedotcom/salesforcedx-vscode-einstein-gpt/pull/2166" target="_blank">#2166</a> (chat management, 3,080 lines), his comment thread drove 8 back-and-forth rounds before the PR landed correctly.</p>
+        <p>His 35% formal approval rate reflects a <strong>high engineering bar</strong> — he does not approve work he isn't confident in. His review comments have shaped the coding patterns now used across the afv-v4.0 codebase.</p>
+      </div>
+      <table class="data-table" style="margin-top:10px">
+        <thead><tr><th>Month</th><th>PRs Reviewed</th><th>Engagement</th></tr></thead>
+        <tbody>
+          <tr><td>Jan</td><td>7</td><td>Substantive</td></tr>
+          <tr><td>Feb</td><td>7</td><td>Substantive</td></tr>
+          <tr><td>Mar</td><td>8</td><td>Substantive</td></tr>
+          <tr><td>Apr</td><td>11</td><td>Substantive</td></tr>
+          <tr><td>May</td><td class="good">27</td><td>Substantive</td></tr>
+          <tr class="total-row"><td>Total</td><td class="highlight">60</td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Comparison -->
+  <div class="section">
+    <div class="section-title">Mohan vs Team Average</div>
+    <div class="accomp-card" style="padding: 20px 22px;">
+      <div class="compare-row">
+        <div class="compare-label">PRs Merged</div>
+        <div class="compare-bars">
+          <div class="bar-row"><div class="bar-name">Mohan</div><div class="bar-track"><div class="bar-fill bar-mohan" style="width:100%"></div></div><div class="bar-val mohan">41</div></div>
+          <div class="bar-row"><div class="bar-name">Team avg</div><div class="bar-track"><div class="bar-fill bar-team" style="width:39%"></div></div><div class="bar-val team">16</div></div>
+        </div>
+      </div>
+      <div class="compare-row">
+        <div class="compare-label">PRs Reviewed</div>
+        <div class="compare-bars">
+          <div class="bar-row"><div class="bar-name">Mohan</div><div class="bar-track"><div class="bar-fill bar-mohan" style="width:100%"></div></div><div class="bar-val mohan">60</div></div>
+          <div class="bar-row"><div class="bar-name">Team avg</div><div class="bar-track"><div class="bar-fill bar-team" style="width:50%"></div></div><div class="bar-val team">30</div></div>
+        </div>
+      </div>
+      <div class="compare-row">
+        <div class="compare-label">Avg PR Size</div>
+        <div class="compare-bars">
+          <div class="bar-row"><div class="bar-name">Mohan</div><div class="bar-track"><div class="bar-fill bar-mohan" style="width:100%"></div></div><div class="bar-val mohan">2,729</div></div>
+          <div class="bar-row"><div class="bar-name">Team avg</div><div class="bar-track"><div class="bar-fill bar-team" style="width:23%"></div></div><div class="bar-val team">640</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GUS Work Items by Epic -->
+  <div class="section">
+    <div class="section-title">GUS Work Items by Epic</div>
+
+    <!-- Epic 1: AFV Vibes 2.0 -->
+    <div class="epic-group expanded" id="epic-264-vibes">
+      <div class="epic-header" onclick="toggleEpic('epic-264-vibes')">
+        <svg class="epic-chevron" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M6.22 3.22a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.75.75 0 0 1-1.06-1.06L9.94 8 6.22 4.28a.75.75 0 0 1 0-1.06Z"/></svg>
+        <div class="epic-name"><a href="https://gus.lightning.force.com/lightning/r/ADM_Epic__c/a3QEE000002LVE92AO/view" target="_blank">[AFV][264] AFV Vibes 2.0</a></div>
+        <div class="epic-stats">
+          <span class="epic-stat stat-closed">13 closed</span>
+          <span class="epic-stat stat-open">6 in flight</span>
+          <span class="epic-stat stat-pts">26 pts</span>
+        </div>
+      </div>
+      <div class="epic-body">
+        <table class="data-table">
+          <thead><tr><th>Work Item</th><th>Subject</th><th>Status</th><th>Pts</th></tr></thead>
+          <tbody>
+            <tr><td><a href="https://gus.lightning.force.com/lightning/r/ADM_Work__c/a07EE00002Xdx7AYAR/view" target="_blank">W-22149395</a></td><td>Establish Architecture, Repository, and Module Contracts for Vibes 2.0</td><td><span class="wi-status ws-closed">Closed</span></td><td>3</td></tr>
+            <tr><td><a href="https://gus.lightning.force.com/lightning/r/ADM_Work__c/a07EE00002YaDOlYAN/view" target="_blank">W-22174335</a></td><td>Implement observability pipeline with logging, telemetry, and tracing</td><td><span class="wi-status ws-closed">Closed</span></td><td>3</td></tr>
+            <tr><td><a href="https://gus.lightning.force.com/lightning/r/ADM_Work__c/a07EE00002YaDPAYA3/view" target="_blank">W-22174349</a></td><td>Implement trace-based replay for E2E testing and eval</td><td><span class="wi-status ws-closed">Closed</span></td><td>3</td></tr>
+            <tr><td><a href="https://gus.lightning.force.com/lightning/r/ADM_Work__c/a07EE00002YcsuQYAR/view" target="_blank">W-22174362</a></td><td>Week 3: Implement npm package installation workflow for MCP servers and skills</td><td><span class="wi-status ws-closed">Closed</span></td><td>3</td></tr>
+            <tr><td><a href="https://gus.lightning.force.com/lightning/r/ADM_Work__c/a07EE00002Z4cZhYAJ/view" target="_blank">W-22218332</a></td><td>Flesh out WI and refine all docs</td><td><span class="wi-status ws-closed">Closed</span></td><td>2</td></tr>
+            <tr><td><a href="https://gus.lightning.force.com/lightning/r/ADM_Work__c/a07EE00002ZRnEoYAL/view" target="_blank">W-22305984</a></td><td>Agent mode should not be set to Auto</td><td><span class="wi-status ws-closed">Closed</span></td><td>1</td></tr>
+            <tr><td><a href="https://gus.lightning.force.com/lightning/r/ADM_Work__c/a07EE00002ZiV7SYAR/view" target="_blank">W-22372733</a></td><td>Vendor agentic-dx packages as local tarballs for v4 consumption</td><td><span class="wi-status ws-closed">Closed</span></td><td>2</td></tr>
+            <tr><td><a href="https://gus.lightning.force.com/lightning/r/ADM_Work__c/a07EE00002ZpfJWYAZ/view" target="_blank">W-22405723</a></td><td>Fix issues with bundling agentic-dx lib</td><td><span class="wi-status ws-closed">Closed</span></td><td>2</td></tr>
+            <tr><td><a href="https://gus.lightning.force.com/lightning/r/ADM_Work__c/a07EE00002a8xYzYAI/view" target="_blank">W-22480171</a></td><td>Simplify observability pipeline</td><td><span class="wi-status ws-closed">Closed</span></td><td>2</td></tr>
+            <tr><td><a href="https://gus.lightning.force.com/lightning/r/ADM_Work__c/a07EE00002a8YJAYAU/view" target="_blank">W-22480296</a></td><td>Streamline WI md file workflow to reduce churn</td><td><span class="wi-status ws-closed">Closed</span></td><td>1</td></tr>
+            <tr><td><a href="https://gus.lightning.force.com/lightning/r/ADM_Work__c/a07EE00002aIiTTYA0/view" target="_blank">W-22519005</a></td><td>Wire up trace sink to Chat workflow</td><td><span class="wi-status ws-closed">Closed</span></td><td>1</td></tr>
+            <tr><td><a href="https://gus.lightning.force.com/lightning/r/ADM_Work__c/a07EE00002aIj1FYAS/view" target="_blank">W-22547402</a></td><td>Consume ADX lib from public npm</td><td><span class="wi-status ws-closed">Closed</span></td><td>1</td></tr>
+            <tr><td><a href="https://gus.lightning.force.com/lightning/r/ADM_Work__c/a07EE00002aT6gEYAS/view" target="_blank">W-22570700</a></td><td>Update PR template and Skill to reflect retro</td><td><span class="wi-status ws-closed">Closed</span></td><td>1</td></tr>
+            <tr><td><a href="https://gus.lightning.force.com/lightning/r/ADM_Work__c/a07EE00002aYcP4YAK/view" target="_blank">W-22576169</a></td><td>Add Storybook CI runner to catch UI regressions</td><td><span class="wi-status ws-review">Ready for Review</span></td><td>1</td></tr>
+            <tr><td><a href="https://gus.lightning.force.com/lightning/r/ADM_Work__c/a07EE00002YcuebYAB/view" target="_blank">W-22174348</a></td><td>Implement Persistence Backend StorageProvider Abstraction</td><td><span class="wi-status ws-new">New</span></td><td>3</td></tr>
+            <tr><td><a href="https://gus.lightning.force.com/lightning/r/ADM_Work__c/a07EE00002YcwHxYAJ/view" target="_blank">W-22174365</a></td><td>Week 2: Implement MCP infrastructure with stdio DX server</td><td><span class="wi-status ws-inprog">In Progress</span></td><td>3</td></tr>
+            <tr><td><a href="https://gus.lightning.force.com/lightning/r/ADM_Work__c/a07EE00002YcbQxYAJ/view" target="_blank">W-22174366</a></td><td>Week 3: Implement platform-hosted MCP servers with JWT auth</td><td><span class="wi-status ws-new">New</span></td><td>3</td></tr>
+            <tr><td><a href="https://gus.lightning.force.com/lightning/r/ADM_Work__c/a07EE00002ZmpvyYAB/view" target="_blank">W-22437953</a></td><td>Week 4: Implement afv-library skills update</td><td><span class="wi-status ws-new">New</span></td><td>3</td></tr>
+            <tr><td><a href="https://gus.lightning.force.com/lightning/r/ADM_Work__c/a07EE00002a3PUOYA2/view" target="_blank">W-22497206</a></td><td>Parent WI: Support for Tools, MCP &amp; Skills</td><td><span class="wi-status ws-inprog">In Progress</span></td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Epic 2: 262 MCP -->
+    <div class="epic-group" id="epic-262-mcp">
+      <div class="epic-header" onclick="toggleEpic('epic-262-mcp')">
+        <svg class="epic-chevron" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M6.22 3.22a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.75.75 0 0 1-1.06-1.06L9.94 8 6.22 4.28a.75.75 0 0 1 0-1.06Z"/></svg>
+        <div class="epic-name"><a href="https://gus.lightning.force.com/lightning/r/ADM_Epic__c/a3QEE000001yYSr2AM/view" target="_blank">[AFV][262] Metadata Context and MCP Enhancements</a></div>
+        <div class="epic-stats"><span class="epic-stat stat-closed">15 closed</span><span class="epic-stat stat-pts">35 pts</span></div>
+      </div>
+      <div class="epic-body">
+        <table class="data-table">
+          <thead><tr><th>Work Item</th><th>Subject</th><th>Status</th><th>Pts</th></tr></thead>
+          <tbody>
+            <tr><td><a href="https://gus.lightning.force.com/lightning/r/ADM_Work__c/a07EE00002PqRkbYAF/view" target="_blank">W-20875398</a></td><td>Inject AFV JWT as bearer token in hosted MCP calls</td><td><span class="wi-status ws-closed">Closed</span></td><td>3</td></tr>
+            <tr><td><a href="https://gus.lightning.force.com/lightning/r/ADM_Work__c/a07EE00002PqSlqYAF/view" target="_blank">W-20875479</a></td><td>Handle error when MCP service not enabled or available</td><td><span class="wi-status ws-closed">Closed</span></td><td>2</td></tr>
+            <tr><td><a href="https://gus.lightning.force.com/lightning/r/ADM_Work__c/a07EE00002RGr8FYAT/view" target="_blank">W-21115890</a></td><td>Fix Zombie DX MCP Server Processes</td><td><span class="wi-status ws-closed">Closed</span></td><td>5</td></tr>
+            <tr><td><a href="https://gus.lightning.force.com/lightning/r/ADM_Work__c/a07EE00002SeN9AYAV/view" target="_blank">W-21426167</a></td><td>Fix Zombie DX MCP Server Processes for multiple IDE instances</td><td><span class="wi-status ws-closed">Closed</span></td><td>2</td></tr>
+            <tr><td><a href="https://gus.lightning.force.com/lightning/r/ADM_Work__c/a07EE00002T09YPYAZ/view" target="_blank">W-21534193</a></td><td>Publish skills as an npm package</td><td><span class="wi-status ws-closed">Closed</span></td><td>2</td></tr>
+            <tr><td><a href="https://gus.lightning.force.com/lightning/r/ADM_Work__c/a07EE00002T09e2YAB/view" target="_blank">W-21534291</a></td><td>Pull skills as an npm package</td><td><span class="wi-status ws-closed">Closed</span></td><td>3</td></tr>
+            <tr><td><a href="https://gus.lightning.force.com/lightning/r/ADM_Work__c/a07EE00002T0BSYAZ/view" target="_blank">W-21534752</a></td><td>Add OOTB MCP config for Platform Hosted MCP servers</td><td><span class="wi-status ws-closed">Closed</span></td><td>3</td></tr>
+            <tr><td><a href="https://gus.lightning.force.com/lightning/r/ADM_Work__c/a07EE00002TaWagYAF/view" target="_blank">W-21613569</a></td><td>Install and refresh skills npm automatically</td><td><span class="wi-status ws-closed">Closed</span></td><td>3</td></tr>
+            <tr><td><a href="https://gus.lightning.force.com/lightning/r/ADM_Work__c/a07EE00002TsODaYAN/view" target="_blank">W-21655548</a></td><td>Apply UX from AFV System skills for AFV System rules</td><td><span class="wi-status ws-closed">Closed</span></td><td>2</td></tr>
+            <tr><td><a href="https://gus.lightning.force.com/lightning/r/ADM_Work__c/a07EE00002TtJxVYAV/view" target="_blank">W-21658353</a></td><td>Fix release workflow branch protection failure</td><td><span class="wi-status ws-closed">Closed</span></td><td>2</td></tr>
+            <tr><td><a href="https://gus.lightning.force.com/lightning/r/ADM_Work__c/a07EE00002UL5TSYA3/view" target="_blank">W-21720162</a></td><td>Enable native tool calling for LLMG integration (cline-fork)</td><td><span class="wi-status ws-closed">Closed</span></td><td>3</td></tr>
+            <tr><td><a href="https://gus.lightning.force.com/lightning/r/ADM_Work__c/a07EE00002UL6R8YAN/view" target="_blank">W-21720174</a></td><td>Native tool calling bridge — LLMG via AgenticChatApiHandler</td><td><span class="wi-status ws-closed">Closed</span></td><td>2</td></tr>
+            <tr><td><a href="https://gus.lightning.force.com/lightning/r/ADM_Work__c/a07EE00002UiJpZYAV/view" target="_blank">W-21755524</a></td><td>a4v-expert-global-rule disabled despite tdx2026 being enabled</td><td><span class="wi-status ws-closed">Closed</span></td><td>1</td></tr>
+            <tr><td><a href="https://gus.lightning.force.com/lightning/r/ADM_Work__c/a07EE00002V7bH5YAJ/view" target="_blank">W-21818512</a></td><td>Add dedicated FF to control NTC</td><td><span class="wi-status ws-closed">Closed</span></td><td>1</td></tr>
+            <tr><td><a href="https://gus.lightning.force.com/lightning/r/ADM_Work__c/a07EE00002VTvRvYAL/view" target="_blank">W-21859291</a></td><td>Remove stale skills when seeding</td><td><span class="wi-status ws-closed">Closed</span></td><td>1</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Epic 3: 262 Trust -->
+    <div class="epic-group" id="epic-262-trust">
+      <div class="epic-header" onclick="toggleEpic('epic-262-trust')">
+        <svg class="epic-chevron" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M6.22 3.22a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.75.75 0 0 1-1.06-1.06L9.94 8 6.22 4.28a.75.75 0 0 1 0-1.06Z"/></svg>
+        <div class="epic-name"><a href="https://gus.lightning.force.com/lightning/r/ADM_Epic__c/a3QEE000001yYCj2AM/view" target="_blank">[AFV][262] Trust</a></div>
+        <div class="epic-stats"><span class="epic-stat stat-closed">16 closed</span><span class="epic-stat stat-pts">15 pts</span></div>
+      </div>
+      <div class="epic-body">
+        <table class="data-table">
+          <thead><tr><th>Work Item</th><th>Subject</th><th>Status</th><th>Pts</th></tr></thead>
+          <tbody>
+            <tr><td><a href="https://gus.lightning.force.com/lightning/r/ADM_Work__c/a07EE00002SImKbYAL/view" target="_blank">W-20964143</a></td><td>Release 3.12.1</td><td><span class="wi-status ws-closed">Closed</span></td><td>2</td></tr>
+            <tr><td><a href="https://gus.lightning.force.com/lightning/r/ADM_Work__c/a07EE00002StAgIYAV/view" target="_blank">W-21449449</a></td><td>Remove stale resources + tighten .vscodeignore</td><td><span class="wi-status ws-closed">Closed</span></td><td>1</td></tr>
+            <tr><td><a href="https://gus.lightning.force.com/lightning/r/ADM_Work__c/a07EE00002TYhxdYAF/view" target="_blank">W-21586885</a></td><td>Add Dependabot config for A4D repo</td><td><span class="wi-status ws-closed">Closed</span></td><td>1</td></tr>
+            <tr><td><a href="https://gus.lightning.force.com/lightning/r/ADM_Work__c/a07EE00002UVm2LYAR/view" target="_blank">W-21734765</a></td><td>UX Bug: Salesforce Org Hosted MCP Server misleading error state</td><td><span class="wi-status ws-closed">Closed</span></td><td>2</td></tr>
+            <tr><td><a href="https://gus.lightning.force.com/lightning/r/ADM_Work__c/a07EE00002UWUJPYA4/view" target="_blank">W-21738749</a></td><td>Redirect Logger output to VS Code Developer Tools Console</td><td><span class="wi-status ws-closed">Closed</span></td><td>1</td></tr>
+            <tr><td><a href="https://gus.lightning.force.com/lightning/r/ADM_Work__c/a07EE00002UaUEwYAN/view" target="_blank">W-21751704</a></td><td>Mulesoft PR reviews</td><td><span class="wi-status ws-closed">Closed</span></td><td>1</td></tr>
+            <tr><td><a href="https://gus.lightning.force.com/lightning/r/ADM_Work__c/a07EE00002UaXHsYAN/view" target="_blank">W-21751718</a></td><td>AFV Skills PR reviews</td><td><span class="wi-status ws-closed">Closed</span></td><td>1</td></tr>
+            <tr><td><a href="https://gus.lightning.force.com/lightning/r/ADM_Work__c/a07EE00002V0WqFYAV/view" target="_blank">W-21801193</a></td><td>Remove react preview and tdx2026 feature flags</td><td><span class="wi-status ws-closed">Closed</span></td><td>1</td></tr>
+            <tr><td><a href="https://gus.lightning.force.com/lightning/r/ADM_Work__c/a07EE00002VLPxMYAX/view" target="_blank">W-21847373</a></td><td>Fix ClineMain sync CI failure</td><td><span class="wi-status ws-closed">Closed</span></td><td>1</td></tr>
+            <tr><td><a href="https://gus.lightning.force.com/lightning/r/ADM_Work__c/a07EE00002VXomOYAT/view" target="_blank">W-21879743</a></td><td>Force-enable expert global rule on extension activation</td><td><span class="wi-status ws-closed">Closed</span></td><td>1</td></tr>
+            <tr><td><a href="https://gus.lightning.force.com/lightning/r/ADM_Work__c/a07EE00002XiPRJYA3/view" target="_blank">W-21969975</a></td><td>Fix bump skills CI failure</td><td><span class="wi-status ws-closed">Closed</span></td><td>1</td></tr>
+            <tr><td><a href="https://gus.lightning.force.com/lightning/r/ADM_Work__c/a07EE00002XnZaaYAF/view" target="_blank">W-21983952</a></td><td>Fix MCP server active count</td><td><span class="wi-status ws-closed">Closed</span></td><td>1</td></tr>
+            <tr><td><a href="https://gus.lightning.force.com/lightning/r/ADM_Work__c/a07EE00002UuFarYAF/view" target="_blank">W-21768001</a></td><td>Invalid API Response: empty/unparsable provider response</td><td><span class="wi-status ws-closed">Closed</span></td><td>—</td></tr>
+            <tr><td><a href="https://gus.lightning.force.com/lightning/r/ADM_Work__c/a07EE00002V6F3LYAR/view" target="_blank">W-21816615</a></td><td>Weird error when using both Claude and GPT5</td><td><span class="wi-status ws-closed">Closed</span></td><td>—</td></tr>
+            <tr><td><a href="https://gus.lightning.force.com/lightning/r/ADM_Work__c/a07EE00002VTvRvYAL/view" target="_blank">W-21863337</a></td><td>task_progress parameter used on every tool call</td><td><span class="wi-status ws-closed">Closed</span></td><td>—</td></tr>
+            <tr><td><a href="https://gus.lightning.force.com/lightning/r/ADM_Work__c/a07EE00002Wac7DYAR/view" target="_blank">W-21916498</a></td><td>Local MCP server tool input schema not honored</td><td><span class="wi-status ws-closed">Closed</span></td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Epic 4: 264 Trust -->
+    <div class="epic-group" id="epic-264-trust">
+      <div class="epic-header" onclick="toggleEpic('epic-264-trust')">
+        <svg class="epic-chevron" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M6.22 3.22a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.75.75 0 0 1-1.06-1.06L9.94 8 6.22 4.28a.75.75 0 0 1 0-1.06Z"/></svg>
+        <div class="epic-name"><a href="https://gus.lightning.force.com/lightning/r/ADM_Epic__c/a3QEE000002JyfF2AS/view" target="_blank">[AFV][264] Trust</a></div>
+        <div class="epic-stats"><span class="epic-stat stat-closed">7 closed</span><span class="epic-stat stat-pts">11 pts</span></div>
+      </div>
+      <div class="epic-body">
+        <table class="data-table">
+          <thead><tr><th>Work Item</th><th>Subject</th><th>Status</th><th>Pts</th></tr></thead>
+          <tbody>
+            <tr><td><a href="https://gus.lightning.force.com/lightning/r/ADM_Work__c/a07EE00002V5CsqYAF/view" target="_blank">W-21751738</a></td><td>Review Mulesoft test server eval PR</td><td><span class="wi-status ws-closed">Closed</span></td><td>1</td></tr>
+            <tr><td><a href="https://gus.lightning.force.com/lightning/r/ADM_Work__c/a07EE00002XnZaaYAF/view" target="_blank">W-21983951</a></td><td>Fix MCP server active count and restore Salesforce skill edits on restart</td><td><span class="wi-status ws-closed">Closed</span></td><td>1</td></tr>
+            <tr><td><a href="https://gus.lightning.force.com/lightning/r/ADM_Work__c/a07EE00002XoLvQYAV/view" target="_blank">W-21986272</a></td><td>Review Mulesoft skills PR</td><td><span class="wi-status ws-closed">Closed</span></td><td>1</td></tr>
+            <tr><td><a href="https://gus.lightning.force.com/lightning/r/ADM_Work__c/a07EE00002XsvTJYAZ/view" target="_blank">W-22031762</a></td><td>Switch to automated nightly pre-release</td><td><span class="wi-status ws-closed">Closed</span></td><td>3</td></tr>
+            <tr><td><a href="https://gus.lightning.force.com/lightning/r/ADM_Work__c/a07EE00002Y0bfVYAR/view" target="_blank">W-22052293</a></td><td>Initiate AFV 4.0 plan docs</td><td><span class="wi-status ws-closed">Closed</span></td><td>3</td></tr>
+            <tr><td><a href="https://gus.lightning.force.com/lightning/r/ADM_Work__c/a07EE00002Y1UFIYA3/view" target="_blank">W-22056509</a></td><td>Use salesforceApiEnvironment to derive platform-hosted MCP server URLs</td><td><span class="wi-status ws-closed">Closed</span></td><td>1</td></tr>
+            <tr><td><a href="https://gus.lightning.force.com/lightning/r/ADM_Work__c/a07EE00002YDTQYA4/view" target="_blank">W-22115128</a></td><td>Setup devtooling for AFV 4.0</td><td><span class="wi-status ws-closed">Closed</span></td><td>1</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Epic 5: 262 Cline -->
+    <div class="epic-group" id="epic-262-cline">
+      <div class="epic-header" onclick="toggleEpic('epic-262-cline')">
+        <svg class="epic-chevron" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M6.22 3.22a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.75.75 0 0 1-1.06-1.06L9.94 8 6.22 4.28a.75.75 0 0 1 0-1.06Z"/></svg>
+        <div class="epic-name"><a href="https://gus.lightning.force.com/lightning/r/ADM_Epic__c/a3QEE000001yYJB2A2/view" target="_blank">[AFV][262] Cline Feature Implementation</a></div>
+        <div class="epic-stats"><span class="epic-stat stat-closed">7 closed</span><span class="epic-stat stat-pts">18 pts</span></div>
+      </div>
+      <div class="epic-body">
+        <table class="data-table">
+          <thead><tr><th>Work Item</th><th>Subject</th><th>Status</th><th>Pts</th></tr></thead>
+          <tbody>
+            <tr><td><a href="https://gus.lightning.force.com/lightning/r/ADM_Work__c/a07EE00002OTChfYAH/view" target="_blank">W-20783263</a></td><td>Cline Sync to V3.35</td><td><span class="wi-status ws-closed">Closed</span></td><td>5</td></tr>
+            <tr><td><a href="https://gus.lightning.force.com/lightning/r/ADM_Work__c/a07EE00002SImKbYAL/view" target="_blank">W-20782812</a></td><td>Cline Sync to V3.43</td><td><span class="wi-status ws-closed">Closed</span></td><td>3</td></tr>
+            <tr><td><a href="https://gus.lightning.force.com/lightning/r/ADM_Work__c/a07EE00002R1KiHYAV/view" target="_blank">W-20995496</a></td><td>Complete and check-in cline sync script</td><td><span class="wi-status ws-closed">Closed</span></td><td>5</td></tr>
+            <tr><td><a href="https://gus.lightning.force.com/lightning/r/ADM_Work__c/a07EE00002RD5BJYA3/view" target="_blank">W-21062473</a></td><td>Spike: Understand Cline Support MCP OAuth</td><td><span class="wi-status ws-closed">Closed</span></td><td>2</td></tr>
+            <tr><td><a href="https://gus.lightning.force.com/lightning/r/ADM_Work__c/a07EE00002RZB9XYAV/view" target="_blank">W-21145328</a></td><td>Add agent skills to complement cline sync script</td><td><span class="wi-status ws-closed">Closed</span></td><td>3</td></tr>
+            <tr><td><a href="https://gus.lightning.force.com/lightning/r/ADM_Work__c/a07EE00002RZhxPYAT/view" target="_blank">W-21149978</a></td><td>Preserve AFV functionality in web_fetch after Cline v3.40.3 changes</td><td><span class="wi-status ws-closed">Closed</span></td><td>—</td></tr>
+            <tr><td><a href="https://gus.lightning.force.com/lightning/r/ADM_Work__c/a07EE00002Sba0BYAR/view" target="_blank">W-21320932</a></td><td>Auto-condense triggered at low context window utilization</td><td><span class="wi-status ws-closed">Closed</span></td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Epic 6: 264 POC GA -->
+    <div class="epic-group" id="epic-264-poc">
+      <div class="epic-header" onclick="toggleEpic('epic-264-poc')">
+        <svg class="epic-chevron" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M6.22 3.22a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.75.75 0 0 1-1.06-1.06L9.94 8 6.22 4.28a.75.75 0 0 1 0-1.06Z"/></svg>
+        <div class="epic-name"><a href="https://gus.lightning.force.com/lightning/r/ADM_Epic__c/a3QEE000002MMf32AG/view" target="_blank">[AFV][264] Agentforce Vibes POC GA</a></div>
+        <div class="epic-stats"><span class="epic-stat stat-closed">3 closed</span><span class="epic-stat stat-pts">5 pts</span></div>
+      </div>
+      <div class="epic-body">
+        <table class="data-table">
+          <thead><tr><th>Work Item</th><th>Subject</th><th>Status</th><th>Pts</th></tr></thead>
+          <tbody>
+            <tr><td><a href="https://gus.lightning.force.com/lightning/r/ADM_Work__c/a07EE00002ZK5gJYAT/view" target="_blank">W-22248565</a></td><td>Integrate LLM Gateway from Vibes POC Extension through OpenAI SDK</td><td><span class="wi-status ws-closed">Closed</span></td><td>3</td></tr>
+            <tr><td><a href="https://gus.lightning.force.com/lightning/r/ADM_Work__c/a07EE00002ZPv5sYAF/view" target="_blank">W-22279503</a></td><td>Salesforce System Skills should be installed by default on Vibes 2.0</td><td><span class="wi-status ws-closed">Closed</span></td><td>1</td></tr>
+            <tr><td><a href="https://gus.lightning.force.com/lightning/r/ADM_Work__c/a07EE00002ZTiZlYAL/view" target="_blank">W-22312315</a></td><td>Fix GPT-5: fix tool-call hallucinations and "Invalid token" MCP spam</td><td><span class="wi-status ws-closed">Closed</span></td><td>1</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Epic 7: 262 E2E -->
+    <div class="epic-group" id="epic-262-e2e">
+      <div class="epic-header" onclick="toggleEpic('epic-262-e2e')">
+        <svg class="epic-chevron" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M6.22 3.22a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.75.75 0 0 1-1.06-1.06L9.94 8 6.22 4.28a.75.75 0 0 1 0-1.06Z"/></svg>
+        <div class="epic-name"><a href="https://gus.lightning.force.com/lightning/r/ADM_Epic__c/a3QEE000001yYRF2A2/view" target="_blank">[AFV][262] E2E Automation</a></div>
+        <div class="epic-stats"><span class="epic-stat stat-closed">2 closed</span><span class="epic-stat stat-pts">6 pts</span></div>
+      </div>
+      <div class="epic-body">
+        <table class="data-table">
+          <thead><tr><th>Work Item</th><th>Subject</th><th>Status</th><th>Pts</th></tr></thead>
+          <tbody>
+            <tr><td><a href="https://gus.lightning.force.com/lightning/r/ADM_Work__c/a07EE00002PwODjYAN/view" target="_blank">W-20825789</a></td><td>Add and configure larger runner for Windows E2E</td><td><span class="wi-status ws-closed">Closed</span></td><td>1</td></tr>
+            <tr><td><a href="https://gus.lightning.force.com/lightning/r/ADM_Work__c/a07EE00002PyXSuYAN/view" target="_blank">W-20839256</a></td><td>Streamline desktop setup on local and CI</td><td><span class="wi-status ws-closed">Closed</span></td><td>5</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Areas to Explore -->
+  <div class="section">
+    <div class="section-title">Areas to Explore in Feedback</div>
+    <ul class="explore-list">
+      <li class="explore-item">
+        <div class="q">Architectural ownership</div>
+        <div class="hint">How has Mohan demonstrated senior-level judgment in designing the afv-v4.0 platform? Are there examples where his architectural decisions prevented future problems?</div>
+      </li>
+      <li class="explore-item">
+        <div class="q">Cross-team influence</div>
+        <div class="hint">Has Mohan's work had impact beyond the Agentforce Vibes Team? Specifically his NTC bridge, MCP work, and observability infrastructure?</div>
+      </li>
+      <li class="explore-item">
+        <div class="q">Engineering maturity</div>
+        <div class="hint">Mohan completes independently and reviews actively but his formal approval rate on reviews is 35%. Is this a strength (high bar) or an area to develop (closing the loop)?</div>
+      </li>
+      <li class="explore-item">
+        <div class="q">Scope readiness</div>
+        <div class="hint">PMTS requires leading design across multiple components. Does Mohan demonstrate design leadership in addition to implementation excellence?</div>
+      </li>
+    </ul>
+  </div>
+
+  <div class="footer">
+    Prepared May 21, 2026 &nbsp;·&nbsp; Deepa Iyer, Engineering Manager — Agentforce Vibes Team
+    &nbsp;·&nbsp; Data period: Jan 1 – May 21, 2026
+  </div>
+</div>
+
+<script>
+function toggleEpic(id) {
+  const el = document.getElementById(id);
+  el.classList.toggle('expanded');
+}
+</script>
+</body>
+</html>
